@@ -3,6 +3,7 @@ import { Archivo, Outfit } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { Toaster } from "@/components/ui/sonner"
 import { cn } from "@/lib/utils"
 
 const archivo = Archivo({
@@ -38,7 +39,10 @@ export default function RootLayout({
       className={cn("antialiased", outfit.variable, "font-sans", archivo.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <Toaster position="top-right" richColors closeButton />
+        </ThemeProvider>
       </body>
     </html>
   )
