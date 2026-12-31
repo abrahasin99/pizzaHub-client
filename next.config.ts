@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "ibb.co" },
       // Google profile avatars
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
+      // Editorial photography (hero)
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
 }
