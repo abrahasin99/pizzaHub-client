@@ -1,10 +1,14 @@
-import { createAuthClient } from "better-auth/react"
-import { jwtClient } from "better-auth/client/plugins"
 
-// Single auth client instance — session state updates immediately everywhere
-// (navbar, dashboards, guards) because all consumers share this store.
+import { createAuthClient } from "better-auth/react"
+import { jwtClient, inferAdditionalFields } from "better-auth/client/plugins"
+import type { auth } from "@/lib/auth"
+
+// Single auth client instance
 export const authClient = createAuthClient({
-  plugins: [jwtClient()],
+  plugins: [
+    jwtClient(),
+    inferAdditionalFields<typeof auth>(),
+  ],
 })
 
 export const { signIn, signUp, signOut, useSession } = authClient

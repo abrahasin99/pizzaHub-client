@@ -6,7 +6,7 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter"
 const client = new MongoClient(
   process.env.MONGODB_URI || "mongodb://localhost:27017/database"
 )
-const db = client.db(process.env.MONGODB_DATABASE || "pizzahubdb")
+const db = client.db(process.env.MONGODB_DATABASE || "pizzaHub")
 
 /** Public registration may only ever produce these roles — never admin */
 const PUBLIC_ROLES = new Set(["customer", "vendor"])
@@ -25,14 +25,15 @@ export const auth = betterAuth({
     client,
   }),
   user: {
-    additionalFields: {
-      role: { type: "string", defaultValue: "customer", input: true },
-      isBlocked: { type: "boolean", defaultValue: false, input: false },
-      businessName: { type: "string", required: false, input: true },
-      subscriptionPlan: { type: "string", defaultValue: "free", input: false },
-      subscriptionExpiresAt: { type: "date", required: false, input: false },
+  additionalFields: {
+    role: {
+      type: "string",
+      required: false,
+      defaultValue: "customer",
+      input: true,
     },
   },
+},
   databaseHooks: {
     user: {
       create: {
