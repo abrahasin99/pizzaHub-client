@@ -194,6 +194,10 @@ export const menuApi = {
   list(query: MenuQuery = {}) {
     return apiFetch<ItemsResponse<MenuItem>>("/api/menu", { query: { ...query } })
   },
+  /** Public: filter options for the browse page */
+  locations() {
+    return apiFetch<{ locations: string[] }>("/api/menu/locations")
+  },
   /** Public: at least 6 approved + active items for the homepage */
   featured() {
     return apiFetch<ItemsResponse<MenuItem>>("/api/menu/featured")
