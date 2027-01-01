@@ -1,12 +1,26 @@
-import { betterAuth } from "better-auth"
-import { jwt } from "better-auth/plugins"
-import { MongoClient } from "mongodb"
-import { mongodbAdapter } from "@better-auth/mongo-adapter"
+import { MongoClient } from "mongodb";
+import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
-const client = new MongoClient(
-  process.env.MONGODB_URI || "mongodb://localhost:27017/database"
-)
-const db = client.db(process.env.MONGODB_DATABASE || "pizzaHub")
+const uri = process.env.MONGODB_URI;
+
+if (!uri) {
+  throw new Error("MONGODB_URI is not configured");
+}
+
+const databaseName = process.env.MONGODB_DATABASE || "pizzaHub";
+
+const globalForMongo = globalThis as unknown as {
+  mongoClient: MongoClient | undefined;
+};
+
+const client =
+  globalForMongo.mongoClient ?? new MongoClient(uri);
+
+if (process.env.NODE_ENV !== "production") {
+  globalForMongo.mongoClient = client;
+}
+
+const db = client.db(databaseName);
 
 /** Public registration may only ever produce these roles — never admin */
 const PUBLIC_ROLES = new Set(["customer", "vendor"])
