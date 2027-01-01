@@ -6,7 +6,7 @@ import { categoryLabel } from "@/lib/constants"
 import { formatPrice } from "@/lib/utils"
 import type { MenuItem } from "@/lib/types"
 import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { cn, isOptimizableImageUrl } from "@/lib/utils"
 
 interface MenuItemCardProps {
   item: MenuItem
@@ -30,6 +30,9 @@ export function MenuItemCard({ item, className }: MenuItemCardProps) {
           <Image
             src={image}
             alt={item.itemName}
+            // Vendor-pasted URLs from arbitrary hosts would throw in the
+            // optimizer — serve those as-is instead.
+            unoptimized={!isOptimizableImageUrl(image)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"

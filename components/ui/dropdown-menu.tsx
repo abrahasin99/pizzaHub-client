@@ -56,11 +56,15 @@ function DropdownMenuLabel({
   className,
   inset,
   ...props
-}: MenuPrimitive.GroupLabel.Props & {
+}: React.ComponentProps<"div"> & {
   inset?: boolean
 }) {
+  // Deliberately a plain <div>, not MenuPrimitive.GroupLabel: Base UI's
+  // GroupLabel must live inside Menu.Group/RadioGroup (and renders
+  // aria-hidden as the group's accessible name), while this label is used
+  // standalone as a menu header — same contract as the Radix shadcn version.
   return (
-    <MenuPrimitive.GroupLabel
+    <div
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(

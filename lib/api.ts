@@ -310,6 +310,10 @@ export const adminApi = {
   transactions() {
     return apiFetch<ItemsResponse<Transaction>>("/api/admin/transactions", { auth: true })
   },
+  /** All orders with customer/item/vendor populated (admin oversight) */
+  orders() {
+    return apiFetch<OrdersResponse>("/api/admin/orders", { auth: true })
+  },
 }
 
 export const customerApi = {

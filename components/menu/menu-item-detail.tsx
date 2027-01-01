@@ -17,7 +17,7 @@ import {
 import { ApiError, menuApi } from "@/lib/api"
 import { categoryLabel } from "@/lib/constants"
 import { useAuthUser } from "@/lib/session"
-import { entityId, formatPrice, getInitials } from "@/lib/utils"
+import { entityId, formatPrice, getInitials, isOptimizableImageUrl } from "@/lib/utils"
 import type { MenuItem } from "@/lib/types"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -173,6 +173,7 @@ export function MenuItemDetail({ id }: { id: string }) {
               <Image
                 src={images[currentImageIndex]}
                 alt={`${item.itemName} — image ${currentImageIndex + 1}`}
+                unoptimized={!isOptimizableImageUrl(images[currentImageIndex])}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -203,6 +204,7 @@ export function MenuItemDetail({ id }: { id: string }) {
                   <Image
                     src={src}
                     alt=""
+                    unoptimized={!isOptimizableImageUrl(src)}
                     fill
                     sizes="80px"
                     className="object-cover"

@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
       // Editorial photography (hero)
       { protocol: "https", hostname: "images.unsplash.com" },
+      // Placeholder images used by seeded/test menu items
+      { protocol: "https", hostname: "placehold.co" },
     ],
   },
 }

@@ -1,5 +1,23 @@
 export { cn } from "cn"
 
+/**
+ * Whether a (possibly vendor-supplied) image URL may go through the Next.js
+ * optimizer. Hosts must match `images.remotePatterns` in next.config.ts;
+ * anything else must render with `unoptimized`, or next/image throws
+ * "Invalid src prop … hostname is not configured".
+ */
+const OPTIMIZABLE_HOSTS = ["ibb.co", "images.unsplash.com", "placehold.co", "lh3.googleusercontent.com"]
+
+export function isOptimizableImageUrl(src: string): boolean {
+  if (src.startsWith("/")) return true
+  try {
+    const { hostname } = new URL(src)
+    return OPTIMIZABLE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`))
+  } catch {
+    return false
+  }
+}
+
 /** MongoDB ObjectId shape — used to validate dynamic route ids before fetching */
 export function isObjectId(id: string): boolean {
   return /^[a-f\d]{24}$/i.test(id)
