@@ -1,3 +1,5 @@
+import { betterAuth } from "better-auth";
+import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
@@ -10,7 +12,7 @@ if (!uri) {
 const databaseName = process.env.MONGODB_DATABASE || "pizzaHub";
 
 const globalForMongo = globalThis as unknown as {
-  mongoClient: MongoClient | undefined;
+  mongoClient?: MongoClient;
 };
 
 const client =
